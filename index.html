@@ -1,0 +1,667 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Adithya Arumugam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<style>
+/* Layout: a résumé you can search. Left-aligned editorial grid, sticky section titles on the left,
+   content on the right. The hero is a live retrieval demo that highlights passages like a RAG citation. */
+:root {
+  --bg: #edeff8;
+  --surface: #f9faff;
+  --ink: #181b47;
+  --mute: #555a86;
+  --line: #c6cae6;
+  --hl: #ffe14d;
+  --hl-ink: #181b47;
+  --cite: #3342f0;
+  --band-l: 0.91;
+  --band-c: 0.07;
+  --band-ink: #181b47;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+/* @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1130; --surface: #171b45; --ink: #e9ebff; --mute: #a5aad8; --line: #2b3070;
+    --cite: #96a1ff; --band-l: 0.32; --band-c: 0.09; --band-ink: #eef0ff; color-scheme: dark;
+  }
+} */
+:root[data-theme="dark"] {
+  --bg: #0e1130; --surface: #171b45; --ink: #e9ebff; --mute: #a5aad8; --line: #2b3070;
+  --cite: #96a1ff; --band-l: 0.32; --band-c: 0.09; --band-ink: #eef0ff; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--text); font-size: 1.1875rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cite); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: 74rem; margin-inline: auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.75rem; overflow-x: auto; scrollbar-width: none; }
+.top .wrap::-webkit-scrollbar { display: none; }
+.top a { font-family: var(--display); font-size: 0.95rem; font-weight: 500; text-decoration: none; padding: 0.85rem 0; white-space: nowrap; position: relative; color: var(--mute); }
+.top a.brand { color: var(--ink); font-weight: 800; font-stretch: 80%; font-size: 1.05rem; margin-right: auto; }
+.top a:not(.brand)::after { content: ""; position: absolute; left: -0.3rem; right: -0.3rem; bottom: 0.55rem; height: 0.5rem; background: var(--hl); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
+.top a.on, .top a:hover { color: var(--ink); }
+.top a.on::after, .top a:hover::after { transform: scaleX(1); }
+.top a:not(.brand) { z-index: 0; }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
+.hero-top { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 820px) { .hero-top { grid-template-columns: minmax(0, 1fr) 13rem; gap: 3rem; } }
+.hero h1 {
+  font-size: clamp(3rem, 10.5vw, 9rem); font-weight: 800; font-stretch: 75%;
+  line-height: 0.86; letter-spacing: -0.03em; text-wrap: nowrap;
+}
+.hero h1 span { display: block; }
+.hero h1 span + span { margin-left: clamp(1rem, 6vw, 5.5rem); }
+.role { margin-top: 1.5rem; font-family: var(--display); font-size: 1.2rem; font-weight: 500; }
+.role b { font-weight: 700; }
+.lede { margin-top: 0.75rem; max-width: 40rem; color: var(--mute); }
+.portrait { width: 9.5rem; position: relative; }
+@media (min-width: 820px) { .portrait { width: 13rem; } }
+.portrait::before { content: ""; position: absolute; inset: 0.9rem -0.9rem -0.9rem 0.9rem; background: var(--hl); border-radius: 999px 999px 0.6rem 0.6rem; }
+.portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; height: auto; border-radius: 999px 999px 0.6rem 0.6rem; border: 2px solid var(--ink); background: var(--surface); }
+
+/* retrieval panel: the one memorable thing */
+.ask { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--surface); border: 2px solid var(--ink); border-radius: 0.5rem; padding: clamp(1rem, 3vw, 1.75rem); box-shadow: 0.5rem 0.5rem 0 var(--ink); }
+.ask-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: baseline; }
+.ask label { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.ask-note { color: var(--mute); font-size: 1rem; }
+.ask form { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ask input { flex: 1 1 14rem; min-width: 0; font: 500 1.35rem var(--display); color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 0.4rem; padding: 0.7rem 0.9rem; }
+.ask input:focus-visible { border-color: var(--cite); outline-offset: 2px; }
+.btn { font: 700 1rem var(--display); color: var(--bg); background: var(--ink); border: 0; border-radius: 0.4rem; padding: 0.7rem 1.3rem; cursor: pointer; }
+.btn:hover { background: var(--cite); color: #fff; }
+.chips { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font: 500 0.95rem var(--display); color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { background: var(--hl); border-color: var(--hl); color: var(--hl-ink); }
+.hits { margin-top: 1.25rem; display: grid; gap: 0.75rem; min-height: 6rem; }
+@media (min-width: 900px) { .hits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hit { background: var(--bg); border: 1px solid var(--line); border-radius: 0.4rem; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.hit-src { display: flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-size: 0.95rem; font-weight: 600; }
+.cite { flex: none; min-width: 1.7rem; height: 1.7rem; display: inline-grid; place-items: center; border: 1.5px solid var(--cite); color: var(--cite); border-radius: 0.3rem; font-size: 0.85rem; font-weight: 700; }
+.hit-text { font-size: 1.05rem; line-height: 1.55; flex: 1; }
+mark { color: var(--hl-ink); background: linear-gradient(var(--hl), var(--hl)) no-repeat left / 100% 100%; padding: 0 0.1em; margin: 0 -0.1em; border-radius: 0.15em; animation: sweep 0.7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+.hit-foot { display: flex; align-items: center; gap: 0.75rem; font-family: var(--display); font-size: 0.9rem; color: var(--mute); }
+.bar { flex: 1; height: 0.4rem; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--cite); width: var(--w); transform-origin: left; animation: grow 0.8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hit-foot a { color: var(--cite); font-weight: 600; text-underline-offset: 3px; }
+.empty { color: var(--mute); }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--line); scroll-margin-top: 3.5rem; }
+.split { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .split { grid-template-columns: 16rem minmax(0, 1fr); gap: 4rem; } .split > .sticky { position: sticky; top: 5rem; align-self: start; } }
+h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; line-height: 1; }
+.intro { margin-top: 0.85rem; color: var(--mute); max-width: 36rem; }
+.head-full { margin-bottom: 2.5rem; }
+
+.role-row h3 { font-size: 1.9rem; font-weight: 700; font-stretch: 85%; line-height: 1.1; }
+.meta { margin-top: 0.35rem; font-family: var(--display); font-weight: 500; color: var(--mute); display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.points { margin-top: 1.1rem; display: grid; gap: 0.7rem; max-width: 40rem; }
+.points li { padding-left: 1.4rem; position: relative; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 0.28rem; background: var(--hl); border-radius: 2px; box-shadow: 0 0 0 1px var(--ink); }
+
+.proj { padding-block: 2rem; border-top: 1px solid var(--line); }
+.proj:first-child { border-top: 0; padding-top: 0; }
+.proj h3 { font-size: 1.9rem; font-weight: 700; font-stretch: 85%; line-height: 1.1; }
+.stack { margin-top: 0.4rem; font-style: italic; color: var(--mute); }
+.glink { display: inline-block; margin-top: 0.9rem; font: 600 0.98rem var(--display); text-underline-offset: 4px; padding: 0.1rem 0.2rem; margin-left: -0.2rem; }
+.glink:hover { background: var(--hl); color: var(--hl-ink); text-decoration: none; }
+
+.vocab { display: grid; gap: 1.5rem; }
+.vocab dt { font: 700 1.05rem var(--display); }
+.vocab dd { margin: 0.25rem 0 0; font-size: 1.2rem; }
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.term:hover { background: var(--hl); color: var(--hl-ink); text-decoration-color: var(--hl); }
+
+/* freelance + leadership */
+.shot { border: 2px solid var(--ink); border-radius: 0.5rem; overflow: hidden; background: var(--surface); box-shadow: 0.4rem 0.4rem 0 var(--ink); }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.free { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .free { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3.5rem; } }
+.free h3, .lead h4 { font-size: 1.9rem; font-weight: 700; font-stretch: 85%; line-height: 1.1; }
+.free p { margin-top: 0.8rem; }
+.lead-grid { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; } }
+.lead .shot { aspect-ratio: 3 / 2; }
+.lead-org { margin-top: 1.4rem; font: 500 0.98rem var(--display); color: var(--mute); }
+.lead h4 { margin-top: 0.3rem; }
+.lead p { margin-top: 0.7rem; }
+
+/* certifications carousel */
+.car-wrap { position: relative; }
+.car { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2.5rem 0 3rem; perspective: 1100px; cursor: grab; overscroll-behavior-x: contain; }
+.car::-webkit-scrollbar { display: none; }
+.car.drag { cursor: grabbing; scroll-snap-type: none; }
+.car::before, .car::after { content: ""; flex: 0 0 calc(50% - 10.5rem); }
+.cert { flex: 0 0 21rem; max-width: 82vw; scroll-snap-align: center; border: 2px solid var(--ink); border-radius: 0.8rem; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.3s, opacity 0.3s; will-change: transform; user-select: none; }
+@media (max-width: 420px) { .car::before, .car::after { flex-basis: calc(50% - 41vw); } }
+.cert.active { box-shadow: 0.5rem 0.5rem 0 var(--ink); }
+.band { position: relative; min-height: 10.5rem; padding: 1.1rem 1.25rem; background: oklch(var(--band-l) var(--band-c) var(--h)); color: var(--band-ink); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-bottom: 2px solid var(--ink); }
+.band::after { content: attr(data-g); position: absolute; right: -0.6rem; bottom: -3.2rem; font: 800 11rem/1 var(--display); font-stretch: 75%; opacity: 0.16; pointer-events: none; }
+.prov { font: 800 1.9rem/1 var(--display); font-stretch: 80%; letter-spacing: -0.01em; position: relative; z-index: 1; }
+.price { align-self: flex-start; position: relative; z-index: 1; font: 700 0.85rem var(--display); border: 1.5px solid currentColor; border-radius: 999px; padding: 0.15rem 0.7rem; }
+.cert-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 1.1rem; flex: 1; }
+.cert-body h3 { font-size: 1.3rem; font-weight: 650; line-height: 1.2; }
+.cert-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cl { font: 700 0.92rem var(--display); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 0.4rem; padding: 0.45rem 0.85rem; color: var(--ink); background: transparent; }
+.cl.pri { background: var(--ink); color: var(--bg); }
+.cl:hover { background: var(--hl); color: var(--hl-ink); border-color: var(--ink); }
+.car-ctl { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+.arrow { width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 700 1.3rem var(--display); cursor: pointer; display: grid; place-items: center; }
+.arrow:hover { background: var(--hl); color: var(--hl-ink); }
+.dots { display: flex; gap: 0.55rem; align-items: center; }
+.dot { width: 0.8rem; height: 0.8rem; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: transparent; cursor: pointer; transition: width 0.25s, background 0.25s; }
+.dot[aria-current="true"] { background: var(--ink); width: 1.8rem; border-radius: 99px; }
+.count { text-align: center; margin-top: 0.9rem; font: 500 0.95rem var(--display); color: var(--mute); }
+
+/* education */
+.edu { display: grid; gap: 1.75rem; }
+.edu h3 { font-size: 1.5rem; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
+.edu .big { font: 800 2.6rem/1 var(--display); font-stretch: 75%; margin-top: 0.6rem; }
+
+/* contact */
+.contact { padding-bottom: 4rem; }
+.contact h2 { font-size: clamp(3rem, 10vw, 8rem); font-stretch: 75%; line-height: 0.9; letter-spacing: -0.03em; }
+.contact .intro { font-size: 1.25rem; max-width: 34rem; }
+.reach { margin-top: 2.5rem; display: grid; gap: 0.9rem; max-width: 40rem; }
+.reach-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.reach-row span { font: 700 1.35rem var(--display); user-select: all; word-break: break-all; }
+.reach-row .cl { margin-left: auto; cursor: pointer; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--mute); font: 500 0.95rem var(--display); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Adithya Arumugam</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#freelance">Freelance</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-top">
+    <div>
+      <h1><span>Adithya</span><span>Arumugam</span></h1>
+      <p class="role"><b>AI Engineer</b>, Hyderabad, India</p>
+      <p class="lede">Computer Science graduate building LLM-powered applications and agentic AI systems. RAG pipelines, tool calling, MCP and context engineering, shipped as practical software.</p>
+    </div>
+    <div class="portrait">
+      <img src="images/CEG_Profile1.jpeg" alt="Portrait of Adithya Arumugam" width="920" height="888">
+    </div>
+  </div>
+
+  <div class="ask" role="search">
+    <div class="ask-head">
+      <label for="q">Search this résumé</label>
+      <span class="ask-note" id="note">Matches your words against every passage below.</span>
+    </div>
+    <form id="askForm" autocomplete="off">
+      <input id="q" type="text" placeholder="Try: agentic AI with tool calling" spellcheck="false">
+      <button class="btn" type="submit">Find passages</button>
+    </form>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-q="hybrid retrieval and reranking">hybrid retrieval and reranking</button>
+      <button class="chip" type="button" data-q="MCP">MCP</button>
+      <button class="chip" type="button" data-q="PyTorch">PyTorch</button>
+      <button class="chip" type="button" data-q="Docker">Docker</button>
+      <button class="chip" type="button" data-q="workshops and events">workshops and events</button>
+      <button class="chip" type="button" data-q="AWS">AWS</button>
+    </div>
+    <ol class="hits" id="hits" aria-live="polite"></ol>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap split">
+    <div class="sticky"><h2>Experience</h2></div>
+    <div class="role-row">
+      <h3>Saturam Infosystems</h3>
+      <div class="meta"><span>Data Engineer (Official Designation)</span><span>Aug 2026 – Present</span></div>
+      <ul class="points">
+        <li>Working primarily on AI Engineering initiatives involving LLM-powered applications, agent workflows, and intelligent automation.</li>
+        <li>Implementing RAG pipelines, LLM integration, tool calling, MCP-based interactions, and context management.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap split">
+    <div class="sticky"><h2>Projects</h2></div>
+    <div>
+      <article class="proj">
+        <h3>Meridian Desk, Agentic AI Assistant</h3>
+        <p class="stack">Python, LLM APIs, RAG, MCP</p>
+        <ul class="points">
+          <li>Developed an Agentic AI assistant with LLM integration, conversation management, and structured response generation.</li>
+          <li>Implemented RAG pipelines covering document ingestion, chunking, embeddings, retrieval, and citation-based responses.</li>
+          <li>Implemented advanced retrieval techniques including hybrid search, reranking, query rewriting, and metadata filtering.</li>
+          <li>Developed iterative agent workflows with tool calling, MCP integration, and context engineering for multi-step interactions.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>AI-Powered Meeting Summarizer</h3>
+        <p class="stack">Python, Flask, Whisper, GPT-4o, Gemini API, PostgreSQL</p>
+        <ul class="points">
+          <li>Built a full-stack application for real-time meeting transcription, AI-powered summarization, and automated action-item extraction.</li>
+          <li>Integrated Whisper, GPT-4o, and Gemini APIs for transcription, concise summaries, and contextual task insights.</li>
+          <li>Implemented PDF, DOCX, PPTX, and TXT document processing with CSV, XLSX, JSON, DOCX, and TXT export functionality.</li>
+          <li>Developed authentication, user dashboards, and priority/status-based task tracking.</li>
+        </ul>
+        <a class="glink" href="https://github.com/adithya2004b/RealtimeIntelligence.git" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+      <article class="proj">
+        <h3>Image Colorization using Deep Learning</h3>
+        <p class="stack">Python, PyTorch, U-Net, ResNet-18, GANs</p>
+        <ul class="points">
+          <li>Developed an image colorization model using U-Net with a ResNet-18 encoder, LAB color-space preprocessing, and custom PyTorch dataloaders for supervised training.</li>
+          <li>Integrated pretrained GAN-based generator weights to improve color vibrancy and visual quality.</li>
+        </ul>
+        <a class="glink" href="https://github.com/adithya2004b/Image-Colorization.git" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap split">
+    <div class="sticky">
+      <h2>Skills</h2>
+      <p class="intro">Underlined terms run a search above.</p>
+    </div>
+    <dl class="vocab" id="vocab">
+      <div><dt>Programming</dt><dd data-t="Python, C, C++, JavaScript, SQL"></dd></div>
+      <div><dt>AI Engineering</dt><dd data-t="LLMs, Prompt Engineering, RAG, Embeddings, Vector Search, Hybrid Retrieval, Reranking, Query Rewriting, Tool Calling, Agentic AI, MCP, Context Engineering"></dd></div>
+      <div><dt>Machine Learning</dt><dd data-t="PyTorch, TensorFlow, U-Net, ResNet, GANs"></dd></div>
+      <div><dt>Backend and Databases</dt><dd data-t="Flask, PostgreSQL, MySQL"></dd></div>
+      <div><dt>Developer Tools</dt><dd data-t="Git, GitHub, Docker, VS Code, Google Colab, Linux"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="wrap">
+    <div class="head-full">
+      <h2>Freelance work</h2>
+      <p class="intro">Client work delivered outside of academic and personal projects.</p>
+    </div>
+    <div class="free">
+      <div class="shot"><img src="images/srisakthi.png" alt="Sri Sakthi Nadi Astrology website" width="1910" height="901"></div>
+      <div>
+        <h3>Sri Sakthi Nadi Astrology</h3>
+        <p>Built a static, responsive website for Sri Sakthi Nadi Astrology as a freelance project, featuring service information, appointment booking, contact integration, and a mobile-friendly user experience.</p>
+        <a class="glink" href="https://srisakthinadiastrology.com" target="_blank" rel="noopener noreferrer">www.srisakthinadiastrology.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="head-full">
+      <h2>Leadership</h2>
+      <p class="intro">Coordinating people and events alongside coordinating code.</p>
+    </div>
+    <div class="lead-grid">
+      <article class="lead">
+        <div class="shot"><img src="images/ausec.jpeg" alt="Head of Events at AUSEC" loading="lazy" width="1536" height="1024"></div>
+        <p class="lead-org">AUSEC · Jul 2025 – Apr 2026</p>
+        <h4>Head of Events</h4>
+        <p>Anna University Student Entrepreneurship Club — led multiple workshops and events, handling host coordination and end-to-end execution.</p>
+      </article>
+      <article class="lead">
+        <div class="shot"><img src="images/ctf.jpeg" alt="Workshop Organizer at CEG Tech Forum" loading="lazy" width="1500" height="1000"></div>
+        <p class="lead-org">CEG Tech Forum · Nov 2023 – Jun 2025</p>
+        <h4>Workshop Organizer</h4>
+        <p>Organized technical workshops, managing logistics, promotions, and participant engagement.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap head-full" style="margin-bottom:0">
+    <h2>Certifications</h2>
+    <p class="intro">Six credentials. Drag, swipe, or use the arrow keys to move through them.</p>
+  </div>
+  <div class="car-wrap">
+    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Certifications"></div>
+    <div class="car-ctl">
+      <button class="arrow" id="prev" type="button" aria-label="Previous certification">&#8592;</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" type="button" aria-label="Next certification">&#8594;</button>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap split">
+    <div class="sticky"><h2>Education</h2></div>
+    <div class="edu">
+      <div>
+        <h3>College of Engineering, Guindy, Anna University</h3>
+        <div class="meta"><span>B.E. Computer Science and Engineering</span><span>Sep 2022 – Apr 2026</span></div>
+        <p class="big">CGPA 8.48/10</p>
+      </div>
+      <div>
+        <h3>I Class CDR Junior College</h3>
+        <div class="meta"><span>Higher Secondary Education</span><span>Mar 2021 – May 2022</span></div>
+        <p class="big">97%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p class="intro">Open to AI engineering roles, collaborations, and interesting problems.</p>
+    <div class="reach">
+      <div class="reach-row"><span>adithya2004b@gmail.com</span><button class="cl pri" type="button" data-copy="adithya2004b@gmail.com">Copy email</button></div>
+      <div class="reach-row"><span>+91 7893410746</span><button class="cl" type="button" data-copy="+91 7893410746">Copy number</button></div>
+      <div class="reach-row"><a class="cl pri" href="https://www.linkedin.com/in/adithya-arumugam3572" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cl" href="https://github.com/adithya2004b" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Adithya Arumugam, Hyderabad, India</div></footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- passages searched by the hero ---------- */
+  var D = [
+    ['Summary', 'Summary', '#top', 'Computer Science graduate and AI Engineer with hands-on experience developing LLM-powered applications and Agentic AI systems. Experienced in RAG pipelines, LLM integration, embeddings, hybrid retrieval, reranking, tool calling, MCP, and context engineering.', ''],
+    ['Saturam Infosystems', 'Experience', '#experience', 'Working primarily on AI Engineering initiatives involving LLM-powered applications, agent workflows, and intelligent automation.', 'Data Engineer'],
+    ['Saturam Infosystems', 'Experience', '#experience', 'Implementing RAG pipelines, LLM integration, tool calling, MCP-based interactions, and context management.', 'Data Engineer'],
+    ['Meridian Desk', 'Project', '#projects', 'Developed an Agentic AI assistant with LLM integration, conversation management, and structured response generation.', 'Python LLM APIs RAG MCP'],
+    ['Meridian Desk', 'Project', '#projects', 'Implemented RAG pipelines covering document ingestion, chunking, embeddings, retrieval, and citation-based responses.', 'Python LLM APIs RAG MCP'],
+    ['Meridian Desk', 'Project', '#projects', 'Implemented advanced retrieval techniques including hybrid search, reranking, query rewriting, and metadata filtering.', 'Python LLM APIs RAG MCP'],
+    ['Meridian Desk', 'Project', '#projects', 'Developed iterative agent workflows with tool calling, MCP integration, and context engineering for multi-step interactions.', 'Python LLM APIs RAG MCP'],
+    ['AI-Powered Meeting Summarizer', 'Project', '#projects', 'Built a full-stack application for real-time meeting transcription, AI-powered summarization, and automated action-item extraction.', 'Python Flask Whisper GPT-4o Gemini API PostgreSQL'],
+    ['AI-Powered Meeting Summarizer', 'Project', '#projects', 'Integrated Whisper, GPT-4o, and Gemini APIs for transcription, concise summaries, and contextual task insights.', 'Python Flask Whisper GPT-4o Gemini API PostgreSQL'],
+    ['AI-Powered Meeting Summarizer', 'Project', '#projects', 'Implemented PDF, DOCX, PPTX, and TXT document processing with CSV, XLSX, JSON, DOCX, and TXT export functionality.', 'Python Flask Whisper GPT-4o Gemini API PostgreSQL'],
+    ['AI-Powered Meeting Summarizer', 'Project', '#projects', 'Developed authentication, user dashboards, and priority/status-based task tracking.', 'Python Flask Whisper GPT-4o Gemini API PostgreSQL'],
+    ['Image Colorization', 'Project', '#projects', 'Developed an image colorization model using U-Net with a ResNet-18 encoder, LAB color-space preprocessing, and custom PyTorch dataloaders for supervised training.', 'Python PyTorch U-Net ResNet-18 GANs deep learning'],
+    ['Image Colorization', 'Project', '#projects', 'Integrated pretrained GAN-based generator weights to improve color vibrancy and visual quality.', 'Python PyTorch U-Net ResNet-18 GANs deep learning'],
+    ['Skills', 'Skills', '#skills', 'Python, C, C++, JavaScript, SQL.', 'Programming'],
+    ['Skills', 'Skills', '#skills', 'LLMs, Prompt Engineering, RAG, Embeddings, Vector Search, Hybrid Retrieval, Reranking, Query Rewriting, Tool Calling, Agentic AI, MCP, Context Engineering.', 'AI Engineering'],
+    ['Skills', 'Skills', '#skills', 'PyTorch, TensorFlow, U-Net, ResNet, GANs.', 'Machine Learning'],
+    ['Skills', 'Skills', '#skills', 'Flask, PostgreSQL, MySQL.', 'Backend Databases'],
+    ['Skills', 'Skills', '#skills', 'Git, GitHub, Docker, VS Code, Google Colab, Linux.', 'Developer Tools'],
+    ['Freelance', 'Freelance', '#freelance', 'Built a static, responsive website for Sri Sakthi Nadi Astrology with service information, appointment booking, and contact integration.', 'client work'],
+    ['Anna University Student Entrepreneurship Club', 'Leadership', '#leadership', 'Head of Events. Led multiple workshops and events, handling host coordination and end-to-end execution.', 'AUSEC leadership'],
+    ['CEG Tech Forum', 'Leadership', '#leadership', 'Workshop Organizer. Organized technical workshops, managing logistics, promotions, and participant engagement.', 'leadership'],
+    ['Certifications', 'Certification', '#certifications', 'AWS Certified AI Practitioner (AIF-C01), Amazon Web Services.', 'AWS cloud certificate'],
+    ['Certifications', 'Certification', '#certifications', 'Claude Academy: Claude 101 by Anthropic. Get Started with Codex by OpenAI Academy.', 'certificate Anthropic OpenAI'],
+    ['Certifications', 'Certification', '#certifications', 'Docker Training Course for the absolute beginner by KodeKloud. Databricks Fundamentals. Google Analytics.', 'certificate'],
+    ['College of Engineering, Guindy', 'Education', '#education', 'B.E. Computer Science and Engineering, Anna University, 2022 to 2026. CGPA 8.48/10.', 'degree university']
+  ].map(function (r) {
+    return { src: r[0], kind: r[1], href: r[2], text: r[3], meta: r[4], toks: tokens(r[0] + ' ' + r[3] + ' ' + r[4]).map(stem) };
+  });
+
+  var STOP = new Set('a an and the of for with in on to is are was were by at as or from about what how do does did you your his he my me i it its this that these those has have had be been using use used work worked tell show any which who whom can could'.split(' '));
+  function tokens(s) { return (s.toLowerCase().match(/[a-z0-9+#]+/g) || []); }
+  function stem(w) {
+    if (w.length > 4 && w.slice(-3) === 'ing') w = w.slice(0, -3);
+    else if (w.length > 4 && w.slice(-2) === 'ed') w = w.slice(0, -2);
+    else if (w.length > 3 && w.slice(-1) === 's' && w.slice(-2) !== 'ss') w = w.slice(0, -1);
+    if (w.length > 5 && w.slice(-2) === 'ic') w = w.slice(0, -2);
+    return w;
+  }
+  function same(a, b) {
+    if (a === b) return true;
+    if (a.length < 4 || b.length < 4) return false;
+    if (a.indexOf(b) === 0 || b.indexOf(a) === 0) return true;
+    var n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++;
+    return n >= 6;
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function search(q) {
+    var qs = tokens(q).filter(function (t) { return !STOP.has(t); }).map(stem);
+    qs = qs.filter(function (t, i) { return qs.indexOf(t) === i; });
+    var N = D.length, idf = qs.map(function (t) {
+      var df = D.filter(function (d) { return d.toks.some(function (x) { return same(t, x); }); }).length;
+      return df ? Math.log(1 + N / (1 + df)) : Math.log(1 + N);
+    });
+    var total = idf.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var scored = D.map(function (d, i) {
+      var s = 0; qs.forEach(function (t, k) { if (d.toks.some(function (x) { return same(t, x); })) s += idf[k]; });
+      return { d: d, i: i, score: s / total };
+    }).filter(function (r) { return r.score > 0; })
+      .sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+    return { qs: qs, hits: scored.slice(0, 3) };
+  }
+  function hl(text, qs) {
+    var n = 0;
+    return esc(text).replace(/[A-Za-z0-9+#]+/g, function (w) {
+      var st = stem(w.toLowerCase());
+      if (qs.some(function (t) { return same(t, st); })) return '<mark style="--i:' + (n++) + '">' + w + '</mark>';
+      return w;
+    });
+  }
+
+  var hitsEl = document.getElementById('hits'), noteEl = document.getElementById('note'),
+      qEl = document.getElementById('q'), chipsEl = document.getElementById('chips');
+  function render(q) {
+    var r = search(q);
+    if (!q.trim()) { hitsEl.innerHTML = ''; return; }
+    if (!r.hits.length) {
+      hitsEl.innerHTML = '<li class="empty">No passage mentions that. Try RAG, MCP, PyTorch, Docker or workshops.</li>';
+      noteEl.textContent = 'Searched ' + D.length + ' passages. No matches.';
+      return;
+    }
+    hitsEl.innerHTML = r.hits.map(function (h, k) {
+      var pct = Math.round(h.score * 100);
+      return '<li class="hit"><div class="hit-src"><span class="cite">' + (k + 1) + '</span><span>' + esc(h.d.src) + ', ' + esc(h.d.kind) + '</span></div>' +
+        '<p class="hit-text">' + hl(h.d.text, r.qs) + '</p>' +
+        '<div class="hit-foot"><span>' + pct + '% of your words</span><span class="bar"><i style="--w:' + pct + '%"></i></span><a href="' + h.d.href + '">Read in context</a></div></li>';
+    }).join('');
+    noteEl.textContent = 'Top ' + r.hits.length + ' of ' + D.length + ' passages searched.';
+  }
+  function run(q, fromUser) {
+    qEl.value = q; render(q);
+    Array.prototype.forEach.call(chipsEl.children, function (c) { c.setAttribute('aria-pressed', c.dataset.q.toLowerCase() === q.toLowerCase() ? 'true' : 'false'); });
+  }
+  document.getElementById('askForm').addEventListener('submit', function (e) { e.preventDefault(); run(qEl.value, true); });
+  chipsEl.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) run(b.dataset.q, true); });
+
+  /* skills become search links */
+  document.querySelectorAll('#vocab dd').forEach(function (dd) {
+    dd.innerHTML = dd.dataset.t.split(', ').map(function (t) { return '<button class="term" type="button" data-q="' + esc(t) + '">' + esc(t) + '</button>'; }).join(', ');
+  });
+  document.getElementById('vocab').addEventListener('click', function (e) {
+    var b = e.target.closest('.term'); if (!b) return;
+    run(b.dataset.q, true);
+    document.getElementById('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    qEl.focus({ preventScroll: true });
+  });
+
+  /* the single page-load moment: the query types itself, then passages light up */
+  var demo = 'agentic AI with tool calling';
+  var typing = true;
+  qEl.addEventListener('input', function () { typing = false; });
+  if (reduce) { run(demo); }
+  else {
+    var i = 0;
+    (function step() {
+      if (!typing) return;
+      i++; qEl.value = demo.slice(0, i);
+      if (i < demo.length) setTimeout(step, 45); else if (typing) setTimeout(function () { if (typing) run(demo); }, 250);
+    })();
+    qEl.addEventListener('focus', function () { typing = false; });
+  }
+
+  /* ---------- active nav ---------- */
+  var links = {}; document.querySelectorAll('.top a:not(.brand)').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); }); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (k) { var s = document.getElementById(k); if (s) io.observe(s); });
+  }
+
+  /* ---------- certifications carousel ---------- */
+  var CERTS = [
+  {
+    p: 'AWS', g: 'A', h: 70,
+    n: 'AWS Certified AI Practitioner (AIF-C01)',
+    c: 'https://drive.google.com/file/d/1-mnL9MkpfawQmkhTrD4pKwxxlZNHSpDA/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=1-mnL9MkpfawQmkhTrD4pKwxxlZNHSpDA&sz=w1000',
+    v: 'https://www.credly.com/badges/38040125-2406-4dc7-8ce8-533249255926/public_url'
+  },
+  {
+    p: 'Anthropic', g: 'C', h: 35,
+    n: 'Claude Academy: Claude 101',
+    c: 'https://drive.google.com/file/d/1w_WF6-HIS0pKE78VtMTvvbx1WTmL-TaQ/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=1w_WF6-HIS0pKE78VtMTvvbx1WTmL-TaQ&sz=w1000',
+    v: 'https://academy.claude.com/verify/f61a2da862a4170710417fbe8f3dc5cf'
+  },
+  {
+    p: 'OpenAI Academy', g: 'O', h: 165,
+    n: 'Get Started with Codex',
+    c: 'https://drive.google.com/file/d/1MTAsaASMWEKYkmPdzOWEPhkzdlhiwqbb/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=1MTAsaASMWEKYkmPdzOWEPhkzdlhiwqbb&sz=w1000',
+    v: 'https://oaiacademy.credential.net/156e202b-e2cf-402c-9428-700bc2d5f393#acc.yUX0wlxY'
+  },
+  {
+    p: 'Databricks', g: 'D', h: 25,
+    n: 'Academy Accreditation: Databricks Fundamentals',
+    c: 'https://drive.google.com/file/d/15yB5MINbw1jtlLK4NV1ES0BUQmwSU4NX/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=15yB5MINbw1jtlLK4NV1ES0BUQmwSU4NX&sz=w1000',
+    v: 'https://credentials.databricks.com/cf8d50c3-94b7-499d-ada1-ea9bcce00968#acc.cCKJWvap'
+  },
+  {
+    p: 'KodeKloud', g: 'K', h: 250,
+    n: 'Docker Training Course for the absolute beginner',
+    c: 'https://drive.google.com/file/d/1wks-qy8PVY_RVMQYxJjk8ffnBShZFEE3/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=1wks-qy8PVY_RVMQYxJjk8ffnBShZFEE3&sz=w1000',
+    v: ''
+  },
+  {
+    p: 'Google', g: 'G', h: 145,
+    n: 'Google Analytics Certification (2026)',
+    c: 'https://drive.google.com/file/d/1QfcGk8cmx4ISLkqefi8T591fRSkhNsjy/view?usp=sharing',
+    img: 'https://drive.google.com/thumbnail?id=1QfcGk8cmx4ISLkqefi8T591fRSkhNsjy&sz=w1000',
+    v: 'https://skillshop.credential.net/9582033c-099b-45bb-b38e-5a5f4def1f0a'
+  }
+];
+  car.insertAdjacentHTML('beforeend', CERTS.map(function (c, i) {
+  return '<article class="cert" aria-label="' + esc(c.n) + '" style="--h:' + c.h + '">' +
+    '<div class="cert-preview">' +
+      '<img src="' + c.img + '" alt="' + esc(c.n) + ' certificate" loading="lazy">' +
+    '</div>' +
+    '<div class="cert-body">' +
+      '<span class="prov">' + esc(c.p) + '</span>' +
+      '<h3>' + esc(c.n) + '</h3>' +
+      '<div class="cert-links">' +
+        '<a class="cl pri" href="' + c.c + '" target="_blank" rel="noopener noreferrer">View Certificate</a>' +
+        (c.v ? '<a class="cl" href="' + c.v + '" target="_blank" rel="noopener noreferrer">Verify</a>' : '') +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}).join(''));
+  var cards = Array.prototype.slice.call(car.querySelectorAll('.cert'));
+  dotsEl.innerHTML = CERTS.map(function (c, i) { return '<button class="dot" type="button" aria-label="Show ' + esc(c.n) + '" data-i="' + i + '"></button>'; }).join('');
+  var dots = Array.prototype.slice.call(dotsEl.children), cur = 0, ticking = false;
+
+  function layout() {
+    ticking = false;
+    var mid = car.scrollLeft + car.clientWidth / 2, best = 0, bd = 1e9;
+    cards.forEach(function (el, i) {
+      var cx = el.offsetLeft + el.offsetWidth / 2, d = (cx - mid) / el.offsetWidth, a = Math.min(Math.abs(d), 2);
+      if (a < bd) { bd = a; best = i; }
+      el.style.transform = 'rotateY(' + (-d * 22).toFixed(1) + 'deg) scale(' + (1 - a * 0.09).toFixed(3) + ')';
+      el.style.opacity = (1 - Math.min(a, 2) * 0.28).toFixed(2);
+    });
+    if (best !== cur || !cards[best].classList.contains('active')) {
+      cur = best;
+      cards.forEach(function (el, i) { el.classList.toggle('active', i === cur); });
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      countEl.textContent = (cur + 1) + ' of ' + CERTS.length + ' · ' + CERTS[cur].p;
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(CERTS.length - 1, i));
+    var el = cards[i];
+    car.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - car.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  car.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(layout); } }, { passive: true });
+  window.addEventListener('resize', layout);
+  document.getElementById('prev').addEventListener('click', function () { go(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { go(cur + 1); });
+  dotsEl.addEventListener('click', function (e) { var b = e.target.closest('.dot'); if (b) go(+b.dataset.i); });
+  car.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  /* mouse drag (touch and trackpads scroll natively) */
+  var drag = null, moved = 0;
+  car.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, s: car.scrollLeft }; moved = 0;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 4) car.classList.add('drag');
+    car.scrollLeft = drag.s - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!drag) return; drag = null;
+    if (car.classList.contains('drag')) { car.classList.remove('drag'); go(cur); }
+  });
+  car.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  setTimeout(function () { var el = cards[0]; car.scrollLeft = 0; layout(); }, 0);
+  window.addEventListener('load', layout);
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.textContent, text = b.dataset.copy, sel = b.previousElementSibling;
+      function select() { var r = document.createRange(); r.selectNodeContents(sel); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1600); }
+      try { navigator.clipboard.writeText(text).then(done, select); } catch (err) { select(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
